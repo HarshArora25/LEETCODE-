@@ -1,35 +1,32 @@
 class Solution {
-public:
-    int findCircleNum(vector<vector<int>>& isConnected) {
-      int n=isConnected.size(); 
-      vector<int>adjlst[n];
-    for(int i=0;i<n;i++){
-        for(int j=0;j<n;j++){
-         if(isConnected[i][j]==1 && i!=j){
-           adjlst[i].push_back(j);
-         }
+private:
+    void dfs(vector<vector<int>>&adjl,vector<int>&visited,int i){
+        visited[i]=1;
+        for(auto& it:adjl[i]){
+            if(!visited[it])
+            dfs(adjl,visited,it);
         }
     }
-    queue<int>qu;
-    vector<int>visited(n,0);
-    int count=0;
-    for(int i=0;i<n;i++){
-    if(!visited[i]){
-        count++;
-        qu.push(i);
-        visited[i]=1;
-    while(!qu.empty()){
-       int fr=qu.front();
-       qu.pop();
-       for(auto a:adjlst[fr]){
-        if(!visited[a]){
-        visited[a]=1;
-        qu.push(a);
-       }
-    }
-    }
-    }
-    }
-   return count;
+public:
+    int findCircleNum(vector<vector<int>>& isConnected) {
+     int n=isConnected.size();
+     int m=isConnected[0].size();
+     vector<vector<int>>adjl(n);
+     for(int i=0;i<n;i++){
+        for(int j=0;j<m;j++){
+          if(i !=j && isConnected[i][j]==1){
+            adjl[i].push_back(j);
+          }
+        }
+     }
+     vector<int>visited(n,0);
+     int count=0;
+     for(int i=0;i<n;i++){
+        if(!visited[i]){
+      dfs(adjl,visited,i);
+      count++;
+        }
+     }
+      return count;
     }
 };
