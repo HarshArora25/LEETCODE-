@@ -1,32 +1,30 @@
 class Solution {
 private:
-    bool helper(string& s,string& p,int n,int m, vector<vector<int>>&dp){
-        if(n<0 && m<0) return true;
-        if( m<0) return false;
-        if(n<0){
-            while(m>=0){
-                if(p[m]=='*')
-                m--;
-                else
+    bool helpme(string& s,string& p,int i,int j,int n,int m,vector<vector<int>>&dp){
+        if(i==n){
+            for(int k=j;k<m;k++){
+                if(p[k] !='*')
                 return false;
             }
             return true;
         }
-        if(dp[n][m] !=-1) return dp[n][m]; 
-        bool take=false,nottake=false;
-        if(s[n]==p[m] || p[m]=='?'){
-            take=helper(s,p,n-1,m-1,dp);
+        if(j == m) return i == n;
+        if(dp[i][j]!=-1) return dp[i][j];
+        if(s[i]==p[j] || p[j]=='?'){
+            return dp[i][j]=helpme(s,p,i+1,j+1,n,m,dp);
         }
-        else if(p[m]=='*'){
-          nottake= helper(s,p,n-1,m,dp) || helper(s,p,n,m-1,dp);
-        }
-        return dp[n][m]=take || nottake;
+        else if(p[j]=='*')
+        return dp[i][j]= helpme(s,p,i+1,j,n,m,dp) || helpme(s,p,i,j+1,n,m,dp);
+        else
+        return dp[i][j]=false;
     }
 public:
     bool isMatch(string s, string p) {
-     int n=s.size();
-     int m=p.size();
-     vector<vector<int>>dp(n,vector<int>(m,-1));
-     return helper(s,p,n-1,m-1,dp);    
+       int i=0;
+       int j=0;
+       int n=s.size();
+       int m=p.size();
+       vector<vector<int>>dp(n,vector<int>(m,-1));
+       return helpme(s,p,i,j,n,m,dp); 
     }
 };
